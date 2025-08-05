@@ -5,21 +5,47 @@ public class Calculator {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-         while(true) {
-            System.out.print("Enter First Number: ");
-            double num1 = input.nextDouble();
+        while (true) {
+            double num1 = 0, num2 = 0;
 
-            System.out.print("Enter operation (+, -, *, /, x): ");
-            char operation = input.next().charAt(0);
 
-            if(operation == 'x') {
-                return;
+            while (true) {
+                System.out.print("Enter First Number: ");
+                if (input.hasNextDouble()) {
+                    num1 = input.nextDouble();
+                    break;
+                } else {
+                    System.out.println("Dolbaeb");
+                    input.next();
+                }
             }
 
-            System.out.print("Enter Second Number: ");
-            double num2 = input.nextDouble();
+
+            System.out.print("Enter operation (+, -, *, /, x): ");
+            String opStr = input.next();
+            if (opStr.length() == 0) continue;
+
+            char operation = opStr.charAt(0);
+
+            if (operation == 'x' || operation == 'X') {
+                System.out.println("Exiting calculator...");
+                break;
+            }
+
+
+            while (true) {
+                System.out.print("Enter Second Number: ");
+                if (input.hasNextDouble()) {
+                    num2 = input.nextDouble();
+                    break;
+                } else {
+                    System.out.println("Dolbaeb");
+                    input.next();
+                }
+            }
 
             double result = 0;
+            boolean validOperation = true;
 
             switch (operation) {
                 case '+':
@@ -34,15 +60,21 @@ public class Calculator {
                 case '/':
                     if (num2 == 0) {
                         System.out.println("Dolbaeb");
-                        continue;
+                        validOperation = false;
+                        break;
                     }
                     result = num1 / num2;
                     break;
                 default:
                     System.out.println("Dolbaeb");
+                    validOperation = false;
             }
 
-            System.out.println("Result: " + result);
+            if (validOperation) {
+                System.out.println("Result: " + result);
+            }
         }
+
+        input.close();
     }
 }
